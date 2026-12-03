@@ -106,7 +106,7 @@ controls.maxPolarAngle = Math.PI / 2 - 0.03;
 const photos = Array.from(
   { length: 8 },
   (_, i) =>
-    `/photos/photo${String(i + 1).padStart(2, '0')}.jpg`
+    `${import.meta.env.BASE_URL}photos/photo${String(i + 1).padStart(2, '0')}.jpg`
 );
 
 // 每张照片对应的一句话
@@ -570,7 +570,7 @@ function revealCanister() {
 // ==========================================
 
 loader.load(
-  '/models/35mm_film_roll.glb',
+  `${import.meta.env.BASE_URL}models/35mm_film_roll.glb`,
 
   (gltf) => {
 
@@ -661,7 +661,7 @@ let tvSize = new THREE.Vector3();
 function loadTelevision() {
 
   loader.load(
-    '/models/old_vintage_tv.glb',
+    `${import.meta.env.BASE_URL}models/old_vintage_tv.glb`,
 
     (gltf) => {
 
