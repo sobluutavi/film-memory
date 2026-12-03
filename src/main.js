@@ -106,7 +106,7 @@ controls.maxPolarAngle = Math.PI / 2 - 0.03;
 const photos = Array.from(
   { length: 8 },
   (_, i) =>
-    `${import.meta.env.BASE_URL}photos/photo${String(i + 1).padStart(2, '0')}.jpg`
+    `/photos/photo${String(i + 1).padStart(2, '0')}.jpg`
 );
 
 // 每张照片对应的一句话
@@ -405,19 +405,6 @@ const loadingText = document.createElement('div');
 loadingText.id = 'loading';
 loadingText.textContent = 'FOR U……';
 document.body.appendChild(loadingText);
-
-// 👇 加上这段超时保险：如果 8 秒后模型还没加载好，直接强制跳过开场动画
-setTimeout(() => {
-  if (filmModel === null) { // 说明模型还没加载出来
-    console.warn("模型加载超时，强行跳过");
-    loadingText.style.display = 'none'; // 隐藏 FOR U......
-    
-    // 如果后面的动画还没触发，我们帮它触发一下
-    if (typeof playIntroSequence === 'function') {
-        playIntroSequence();
-    }
-  }
-}, 8000); // 8000毫秒 = 8秒
 
 let filmModel = null;
 let tvGroup = null;
@@ -911,7 +898,6 @@ renderer.domElement.addEventListener(
 
       raycaster.setFromCamera(pointer, camera);
 
-      if (!tvGroup) return; 
       const hits = raycaster.intersectObject(
         tvGroup,
         true
@@ -977,7 +963,6 @@ renderer.domElement.addEventListener(
 
         raycaster.setFromCamera(pointer, camera);
 
-        if (!screenMesh) return;
         const hits = raycaster.intersectObject(
           screenMesh,
           false
@@ -1013,7 +998,6 @@ renderer.domElement.addEventListener(
 
       raycaster.setFromCamera(pointer, camera);
 
-      if (!filmModel) return; 
       const hits = raycaster.intersectObject(
         filmModel,
         true
