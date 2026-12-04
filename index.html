@@ -1,12 +1,10 @@
-
 <!doctype html>
 <html lang="zh-CN">
+
 <head>
   <meta charset="UTF-8">
-  <meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
->
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>For U</title>
 </head>
 
@@ -14,14 +12,25 @@
 
   <!-- Three.js 三维场景容器 -->
   <div id="app"></div>
-
+  <!-- 进度条容器 -->
+  <div id="loading-screen"
+    style="position: fixed; inset: 0; background: #111; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 9999;">
+    <div style="font-family: monospace; color: white; font-size: 24px; margin-bottom: 20px;" id="loading-text">FOR
+      U......</div>
+    <div style="width: 80%; max-width: 400px; height: 4px; background: #333; border-radius: 2px; overflow: hidden;">
+      <div id="progress-bar" style="width: 0%; height: 100%; background: #ffcc00; transition: width 0.3s ease;"></div>
+    </div>
+    <!-- 底部百分比文字 -->
+    <div style="font-family: monospace; color: #888; font-size: 14px; margin-top: 10px;" id="progress-percent">0%</div>
+  </div>
   <!-- 加载三维场景 -->
   <script type="module" src="/src/main.js"></script>
-  
+
   <script src="https://unpkg.com/vconsole@latest/dist/vconsole.min.js"></script>
   <script>
     var vconsole = new VConsole();
   </script>
 
 </body>
+
 </html>

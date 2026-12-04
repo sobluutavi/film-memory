@@ -7,7 +7,40 @@ import './style.css';
 // ==========================================
 // 1. 场景
 // ==========================================
+// 1. 获取进度条 DOM 元素
+const loadingScreen = document.getElementById('loading-screen');
+const progressBar = document.getElementById('progress-bar');
+const progressPercent = document.getElementById('progress-percent');
 
+// 2. 创建 LoadingManager (加载管理器)
+const manager = new THREE.LoadingManager();
+
+// 3. 监听整体进度
+manager.onProgress = (url, itemsLoaded, itemsTotal) => {
+    // 计算百分比
+    const percent = Math.round((itemsLoaded / itemsTotal) * 100);
+    // 更新进度条宽度和文字
+    progressBar.style.width = percent + '%';
+    progressPercent.innerText = percent + '%';
+    console.log(`正在加载: ${url} | 进度: ${percent}%`);
+};
+
+// 4. 所有资源加载完毕后的回调
+manager.onLoad = () => {
+    console.log('所有资源加载完毕！');
+    // 隐藏进度条遮罩，开始播放你的开场动画
+    loadingScreen.style.display = 'none'; 
+    // 如果你的逻辑里有 playIntroSequence()，在这里调用它
+    if (typeof playIntroSequence === 'function') {
+        playIntroSequence();
+    }
+};
+
+// 5. 加载错误的回调
+manager.onError = (url) => {
+    console.error('资源加载失败:', url);
+    progressPercent.innerText = '加载失败，请刷新重试';
+};
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#e9ddca');
 
@@ -64,7 +97,7 @@ const mainLight = new THREE.DirectionalLight('#ffe2b8', 3.2);
 
 mainLight.position.set(-3, 7, 4);
 mainLight.castShadow = true;
-mainLight.shadow.mapSize.set(2048, 2048);
+mainLight.shadow.mapSize.set(1024, 1024);
 mainLight.shadow.camera.left = -5;
 mainLight.shadow.camera.right = 5;
 mainLight.shadow.camera.top = 5;
@@ -135,7 +168,7 @@ let photoTransition = null;
 let photoRequestId = 0;
 let screenMesh = null;
 
-const textureLoader = new THREE.TextureLoader();
+const textureLoader = new THREE.TextureLoader(manager);
 
 // ==========================================
 // 5.1 创建照片展示界面
@@ -399,12 +432,9 @@ document.querySelector('#next-photo').addEventListener(
 // 6. 模型和动画变量
 // ==========================================
 
-const loader = new GLTFLoader();
+const loader = new GLTFLoader(manager);
 
-const loadingText = document.createElement('div');
-loadingText.id = 'loading';
-loadingText.textContent = 'FOR U……';
-document.body.appendChild(loadingText);
+
 
 let filmModel = null;
 let tvGroup = null;
@@ -442,7 +472,7 @@ const CANISTER_FADE_DURATION = 1300;
 function playIntroSequence() {
 
   // 暂时隐藏原来的加载提示
-  loadingText.style.display = 'none';
+
 
   const introStyle = document.createElement('style');
 
@@ -633,7 +663,6 @@ loader.load(
     camera.lookAt(controls.target);
 
     // 播放开场文字动画
-playIntroSequence();
 
     console.log('胶卷罐加载成功');
 
@@ -645,8 +674,6 @@ playIntroSequence();
 
   (error) => {
     console.error('胶卷罐加载失败：', error);
-    loadingText.textContent =
-      '胶卷罐加载失败，请检查模型路径';
   }
 );
 
@@ -770,18 +797,13 @@ function loadTelevision() {
 
       console.log('观片器加载成功');
 
-      loadingText.remove();
+    
 
     },
 
     (progress) => {
 
-      if (progress.total > 0) {
-        loadingText.textContent =
-          `正在加载观片器 ${Math.round(
-            progress.loaded / progress.total * 100
-          )}%`;
-      }
+     
 
     },
 
@@ -789,9 +811,7 @@ function loadTelevision() {
 
       console.error('观片器加载失败：', error);
 
-      loadingText.textContent =
-        '观片器加载失败，请检查模型路径';
-
+      
     }
   );
 
