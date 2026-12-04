@@ -17,29 +17,29 @@ const manager = new THREE.LoadingManager();
 
 // 3. 监听整体进度
 manager.onProgress = (url, itemsLoaded, itemsTotal) => {
-    // 计算百分比
-    const percent = Math.round((itemsLoaded / itemsTotal) * 100);
-    // 更新进度条宽度和文字
-    progressBar.style.width = percent + '%';
-    progressPercent.innerText = percent + '%';
-    console.log(`正在加载: ${url} | 进度: ${percent}%`);
+  // 计算百分比
+  const percent = Math.round((itemsLoaded / itemsTotal) * 100);
+  // 更新进度条宽度和文字
+  progressBar.style.width = percent + '%';
+  progressPercent.innerText = percent + '%';
+  console.log(`正在加载: ${url} | 进度: ${percent}%`);
 };
 
 // 4. 所有资源加载完毕后的回调
 manager.onLoad = () => {
-    console.log('所有资源加载完毕！');
-    // 隐藏进度条遮罩，开始播放你的开场动画
-    loadingScreen.style.display = 'none'; 
-    // 如果你的逻辑里有 playIntroSequence()，在这里调用它
-    if (typeof playIntroSequence === 'function') {
-        playIntroSequence();
-    }
+  console.log('所有资源加载完毕！');
+  // 隐藏进度条遮罩，开始播放你的开场动画
+  loadingScreen.style.display = 'none';
+  // 如果你的逻辑里有 playIntroSequence()，在这里调用它
+  if (typeof playIntroSequence === 'function') {
+    playIntroSequence();
+  }
 };
 
 // 5. 加载错误的回调
 manager.onError = (url) => {
-    console.error('资源加载失败:', url);
-    progressPercent.innerText = '加载失败，请刷新重试';
+  console.error('资源加载失败:', url);
+  progressPercent.innerText = '加载失败，请刷新重试';
 };
 const scene = new THREE.Scene();
 scene.background = new THREE.Color('#e9ddca');
@@ -317,15 +317,15 @@ function showPhoto(index) {
   currentPhotoIndex =
     (index + photos.length) % photos.length;
 
-    // 更新对应照片的文字
-caption.classList.remove('caption-visible');
+  // 更新对应照片的文字
+  caption.classList.remove('caption-visible');
 
-// 强制浏览器重新执行淡入动画
-void caption.offsetWidth;
+  // 强制浏览器重新执行淡入动画
+  void caption.offsetWidth;
 
-caption.textContent = sentences[currentPhotoIndex];
+  caption.textContent = sentences[currentPhotoIndex];
 
-caption.classList.add('caption-visible');
+  caption.classList.add('caption-visible');
 
   const requestId = ++photoRequestId;
 
@@ -469,8 +469,13 @@ let canisterFadeMeshes = [];
 const CANISTER_FADE_DURATION = 1300;
 
 // 开场文字
-function playIntroSequence() {
 
+let hasPlayedIntro = false;
+function playIntroSequence() {
+  if (hasPlayedIntro || document.getElementById('intro-title')) {
+    return;
+  }
+  hasPlayedIntro = true;
   // 暂时隐藏原来的加载提示
 
 
@@ -797,13 +802,13 @@ function loadTelevision() {
 
       console.log('观片器加载成功');
 
-    
+
 
     },
 
     (progress) => {
 
-     
+
 
     },
 
@@ -811,7 +816,7 @@ function loadTelevision() {
 
       console.error('观片器加载失败：', error);
 
-      
+
     }
   );
 
@@ -1184,58 +1189,58 @@ function animate() {
   }
 
 
-// ------------------------------
-// 胶卷罐淡入动画
-// ------------------------------
+  // ------------------------------
+  // 胶卷罐淡入动画
+  // ------------------------------
 
-if (canisterFadeStart !== null) {
+  if (canisterFadeStart !== null) {
 
-  const elapsed =
-    performance.now() - canisterFadeStart;
+    const elapsed =
+      performance.now() - canisterFadeStart;
 
-  const progress = Math.min(
-    elapsed / CANISTER_FADE_DURATION,
-    1
-  );
+    const progress = Math.min(
+      elapsed / CANISTER_FADE_DURATION,
+      1
+    );
 
-  // 缓出效果
-  const ease = 1 - Math.pow(1 - progress, 3);
+    // 缓出效果
+    const ease = 1 - Math.pow(1 - progress, 3);
 
-  // 逐渐恢复材质透明度
-  canisterFadeMaterials.forEach((item) => {
-
-    item.material.opacity =
-      item.opacity * ease;
-
-  });
-
-  // 淡入结束，恢复模型原始材质设置
-  if (progress >= 1) {
-
+    // 逐渐恢复材质透明度
     canisterFadeMaterials.forEach((item) => {
 
-      item.material.opacity = item.opacity;
-      item.material.transparent = item.transparent;
-      item.material.depthWrite = item.depthWrite;
-      item.material.needsUpdate = true;
+      item.material.opacity =
+        item.opacity * ease;
 
     });
 
-    // 恢复原来的投影
-    canisterFadeMeshes.forEach((item) => {
+    // 淡入结束，恢复模型原始材质设置
+    if (progress >= 1) {
 
-      item.mesh.castShadow = item.castShadow;
+      canisterFadeMaterials.forEach((item) => {
 
-    });
+        item.material.opacity = item.opacity;
+        item.material.transparent = item.transparent;
+        item.material.depthWrite = item.depthWrite;
+        item.material.needsUpdate = true;
 
-    canisterFadeMaterials = [];
-    canisterFadeMeshes = [];
+      });
 
-    canisterFadeStart = null;
+      // 恢复原来的投影
+      canisterFadeMeshes.forEach((item) => {
+
+        item.mesh.castShadow = item.castShadow;
+
+      });
+
+      canisterFadeMaterials = [];
+      canisterFadeMeshes = [];
+
+      canisterFadeStart = null;
+
+    }
 
   }
-
-}
 
   renderer.render(scene, camera);
 
