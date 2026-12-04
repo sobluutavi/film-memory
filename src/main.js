@@ -605,7 +605,7 @@ function revealCanister() {
 // ==========================================
 
 loader.load(
-  `${import.meta.env.BASE_URL}models/35mm_film_roll.glb`,
+  'https://cdn.jsdelivr.net/gh/sobluutavi/film-memory@main/public/models/35mm_film_roll.glb',
 
   (gltf) => {
 
@@ -693,7 +693,7 @@ let tvSize = new THREE.Vector3();
 function loadTelevision() {
 
   loader.load(
-    `${import.meta.env.BASE_URL}models/old_vintage_tv.glb`,
+    'https://cdn.jsdelivr.net/gh/sobluutavi/film-memory@main/public/models/old_vintage_tv.glb',
 
     (gltf) => {
 
@@ -923,6 +923,7 @@ renderer.domElement.addEventListener(
 
       raycaster.setFromCamera(pointer, camera);
 
+      if (!tvGroup) return;
       const hits = raycaster.intersectObject(
         tvGroup,
         true
@@ -988,6 +989,7 @@ renderer.domElement.addEventListener(
 
         raycaster.setFromCamera(pointer, camera);
 
+        if (!screenMesh) return;
         const hits = raycaster.intersectObject(
           screenMesh,
           false
@@ -1022,6 +1024,8 @@ renderer.domElement.addEventListener(
         -(event.clientY / window.innerHeight) * 2 + 1;
 
       raycaster.setFromCamera(pointer, camera);
+
+      if (!filmModel) return;
 
       const hits = raycaster.intersectObject(
         filmModel,
