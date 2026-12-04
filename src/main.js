@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import './style.css';
-
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 // ==========================================
 // 1. 场景
 // ==========================================
@@ -141,12 +141,7 @@ const photos = Array.from(
   (_, i) =>
     `${import.meta.env.BASE_URL}photos/photo${String(i + 1).padStart(2, '0')}.jpg`
 );
-photos.forEach(url => {
-    textureLoader.load(url, (texture) => {
-        // 图片加载成功后什么都不用做，因为被 manager 接管了，进度条会自动涨
-        console.log("预加载照片成功:", url);
-    });
-});
+
 // 每张照片对应的一句话
 // 后续直接修改这里的文字即可
 
@@ -438,7 +433,7 @@ document.querySelector('#next-photo').addEventListener(
 // ==========================================
 
 const loader = new GLTFLoader(manager);
-
+loader.setMeshoptDecoder(MeshoptDecoder);
 
 
 let filmModel = null;
